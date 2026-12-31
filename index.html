@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100817">
+<title>For My Baby ✨</title>
+<style>
+:root{--pink:#ff6fae;--rose:#ffb6d2;--gold:#ffd98b;--ink:#100817;--glass:rgba(255,255,255,.075)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:#fff;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#422044 0%,#1b1028 43%,#090711 100%)}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.65;animation:twinkle 3s infinite ease-in-out alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.45)}}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+main{position:relative;z-index:2}
+section{min-height:100svh;padding:90px 22px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative}
+.wrap{width:min(760px,100%);margin:auto}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:var(--rose)}
+h1,h2,p{margin-top:0}
+h1{font-size:clamp(3.2rem,12vw,7.8rem);line-height:.88;letter-spacing:-.065em;margin:22px 0;color:#fff;text-shadow:0 0 35px #ff6fae55}
+h1 em{font-weight:400;color:var(--rose)}
+h2{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;margin:18px 0 24px}
+p{font-size:clamp(1.05rem,2.7vw,1.3rem);line-height:1.75;color:#e8dce9}
+.glow{color:var(--gold);text-shadow:0 0 22px #ffd98b88}
+.btn{border:1px solid #ffb6d277;color:white;background:linear-gradient(120deg,#ff5f9f,#b34d9c);padding:15px 24px;border-radius:999px;cursor:pointer;box-shadow:0 10px 35px #ff5f9f33;transition:.25s;letter-spacing:.04em}
+.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 14px 42px #ff5f9f66}
+.btn:active{transform:scale(.97)}
+.hint{font:11px Arial,sans-serif;color:#c7aecb;letter-spacing:.13em;margin-top:16px}
+.scroll{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font:10px Arial,sans-serif;letter-spacing:.25em;color:#c8a8c8;animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.glass{background:var(--glass);border:1px solid #ffffff1c;border-radius:28px;padding:clamp(25px,6vw,52px);backdrop-filter:blur(14px);box-shadow:0 20px 70px #0004}
+.heart{font-size:clamp(3.5rem,12vw,6rem);display:inline-block;filter:drop-shadow(0 0 22px #ff5f9f);animation:heartbeat 1.4s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.12)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:none}
+.poem{font-size:clamp(1.35rem,4vw,2rem);line-height:1.65;color:#fff}
+.poem small{display:block;margin-top:18px;color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.tap-card{width:100%;text-align:left;border:1px solid #ffffff25;background:linear-gradient(135deg,#ffffff10,#ffffff04);border-radius:22px;color:white;padding:23px;margin:10px 0;cursor:pointer;transition:.25s}
+.tap-card:hover{transform:translateX(6px);border-color:#ff9ac7aa}
+.tap-card strong{display:block;font-size:1.2rem;color:var(--rose);margin-bottom:7px}
+.tap-card span{font-size:1rem;color:#e8dce9;line-height:1.5}
+.hidden-note{display:none;margin-top:15px;padding-top:15px;border-top:1px solid #ffffff20;color:var(--gold);line-height:1.7}
+.tap-card.open .hidden-note{display:block;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.final{background:radial-gradient(ellipse at center,#4b1d42 0%,#170d21 65%,transparent 100%)}
+.envelope{width:min(330px,80vw);height:210px;margin:28px auto;position:relative;cursor:pointer;perspective:800px}
+.env-base{position:absolute;inset:0;background:linear-gradient(145deg,#ff9fc5,#bd548e);border-radius:12px;box-shadow:0 20px 60px #ff6fae33}
+.env-flap{position:absolute;inset:0;background:#f8b4cf;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s;z-index:2;border-radius:10px}
+.env-heart{position:absolute;z-index:3;left:50%;top:45%;transform:translate(-50%,-50%);font-size:42px;transition:.5s}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.envelope.open .env-heart{opacity:0;transform:translate(-50%,-20%) scale(.4)}
+.letter{display:none;margin:0 auto;max-width:590px;padding:28px;border:1px solid #ffd98b66;border-radius:22px;background:#fff9;color:#2a1525;box-shadow:0 20px 70px #0006;animation:letterIn .9s}
+@keyframes letterIn{from{opacity:0;transform:translateY(35px) scale(.95)}to{opacity:1;transform:none}}
+.letter p{color:#3c2637;font-size:clamp(1.08rem,2.8vw,1.25rem)}
+.letter .sign{color:#a33f70;font-size:1.5rem;font-style:italic}
+footer{position:relative;z-index:2;text-align:center;padding:24px;color:#9c829f;font:10px Arial,sans-serif;letter-spacing:.18em}
+.spark{position:absolute;pointer-events:none;animation:burst 1.1s ease-out forwards;font-size:20px}
+@keyframes burst{from{opacity:1;transform:translate(0,0) scale(.5)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.5)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div><div id="particles"></div>
+<main>
+<section id="home">
+ <div class="wrap">
+  <div class="eyebrow">A little universe, made for you</div>
+  <div class="heart">♡</div>
+  <h1>Happy New<br><em>Year, Baby.</em></h1>
+  <p>Before the year turns its page, I have a few little things<br>my heart has been waiting to tell you.</p>
+  <button class="btn" onclick="goTo('chapter')">Come closer, baby ✨</button>
+  <div class="hint">SOUND ON IN YOUR HEART. MAGIC AHEAD.</div>
+ </div>
+ <div class="scroll">SCROLL INTO OUR LITTLE UNIVERSE ↓</div>
+</section>
+
+<section id="chapter">
+ <div class="wrap reveal">
+  <div class="eyebrow">01 · A thought for you</div>
+  <h2>Some people feel<br>like <em class="glow">home.</em></h2>
+  <div class="glass">
+   <p class="poem">“Teri qurbat ka asar kuch yun hua,<br>har raasta mujhko ghar sa laga.”<small>— for my favourite feeling</small></p>
+   <p>And somehow, in a world that never stops moving, you make my heart feel still.</p>
+   <button class="btn" onclick="goTo('littlethings')">There's more, baby →</button>
+  </div>
+ </div>
+</section>
+
+<section id="littlethings">
+ <div class="wrap reveal">
+  <div class="eyebrow">02 · Tiny doors, big feelings</div>
+  <h2>Tap a little<br><em class="glow">something.</em></h2>
+  <p>Each one is a small truth I want you to keep.</p>
+  <button class="tap-card" onclick="toggleCard(this)"><strong>♡ When you smile</strong><span>Tap to open</span><div class="hidden-note">“Teri muskurahat mein woh noor hai, jo meri shaamon ko bhi sehar kar de.”<br>Your smile makes ordinary moments feel golden.</div></button>
+  <button class="tap-card" onclick="toggleCard(this)"><strong>☾ When days get heavy</strong><span>Tap to open</span><div class="hidden-note">“Har andheri raat ke baad, ek nayi subah hoti hai.”<br>On the difficult days, I hope you remember: you never have to be perfect to be loved.</div></button>
+  <button class="tap-card" onclick="toggleCard(this)"><strong>✧ A wish for us</strong><span>Tap to open</span><div class="hidden-note">“Dua hai, har mod pe tera saath mile; khushi kam ho toh bhi, tera haath mile.”<br>More laughter, more patience, more memories—and choosing each other through it all.</div></button>
+  <div style="margin-top:28px"><button class="btn" onclick="goTo('promise')">One promise for the new year →</button></div>
+ </div>
+</section>
+
+<section id="promise">
+ <div class="wrap reveal">
+  <div class="eyebrow">03 · A promise, not a prediction</div>
+  <h2>My favourite<br><em class="glow">kind of future.</em></h2>
+  <div class="glass">
+   <p class="poem">“Na chaand ki khwahish, na sitaaron ka jahaan,<br>bas har naye saal mein tu rahe mere darmiyaan.”</p>
+   <p>I can't promise every day will be easy. But I can promise to keep showing up—with honesty, softness, silly jokes, and a heart that makes room for you.</p>
+   <button class="btn" onclick="goTo('finale')">Open your last surprise 💌</button>
+  </div>
+ </div>
+</section>
+
+<section id="finale" class="final">
+ <div class="wrap reveal">
+  <div class="eyebrow">04 · Just for you, baby</div>
+  <h2>One last thing<br>is waiting <em class="glow">inside.</em></h2>
+  <p>Take a breath. Then open it.</p>
+  <div class="envelope" id="envelope" onclick="openLetter()" role="button" tabindex="0" aria-label="Open your surprise letter">
+   <div class="env-base"></div><div class="env-flap"></div><div class="env-heart">♥</div>
+  </div>
+  <div class="hint" id="openHint">TAP THE ENVELOPE TO OPEN YOUR LETTER</div>
+  <div class="letter" id="letter">
+   <div style="font-size:28px;color:#bd548e">To my Baby, ♡</div>
+   <p>As this year begins, I don't want to wish for a perfect story. I want the real one—with its unexpected turns, its loud laughter, its quiet comfort, and all the little moments that become ours.</p>
+   <p>May your worries grow lighter, your dreams grow closer, and your heart always find reasons to smile. And whenever the world feels too much, I hope you remember there is someone cheering for you, believing in you, and feeling lucky that you exist.</p>
+   <p class="sign">“Meri har dua ka sabse haseen hissa — tum.”</p>
+   <p>Happy New Year, baby. Here's to another chapter of us. ✨</p>
+   <div class="sign">Always, with love ♡</div>
+  </div>
+  <div id="after" style="display:none;margin-top:28px">
+   <div class="heart">♥</div>
+   <h2 style="font-size:clamp(2rem,7vw,3.5rem)">You are my<br><em class="glow">beautiful beginning.</em></h2>
+   <p>And if I get to make one wish at midnight…<br>it's a little more life with you in it.</p>
+   <button class="btn" onclick="celebrate()">One more sparkle ✨</button>
+  </div>
+ </div>
+</section>
+</main>
+<footer>MADE WITH A FULL HEART · HAPPY NEW YEAR, BABY ♡</footer>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(2+Math.random()*4)+'s';sky.appendChild(s)}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});burst(window.innerWidth/2,window.innerHeight*.65)}
+function toggleCard(el){el.classList.toggle('open');el.querySelector('span').textContent=el.classList.contains('open')?'A little note for you':'Tap to open';burst(event.clientX||innerWidth/2,event.clientY||innerHeight/2)}
+function burst(x,y){const layer=document.getElementById('particles');['✦','♡','✨','♥','✧'].forEach((v,i)=>{const e=document.createElement('span');e.className='spark';e.textContent=v;e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--x',(Math.random()*220-110)+'px');e.style.setProperty('--y',(Math.random()*-190-30)+'px');e.style.color=['#ffd98b','#ff9fc5','#fff'][i%3];layer.appendChild(e);setTimeout(()=>e.remove(),1200)})}
+function openLetter(){const env=document.getElementById('envelope');if(env.classList.contains('open'))return;env.classList.add('open');setTimeout(()=>{document.getElementById('letter').style.display='block';document.getElementById('after').style.display='block';document.getElementById('openHint').style.display='none';burst(innerWidth/2,innerHeight*.48)},450)}
+document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+function celebrate(){for(let i=0;i<30;i++)setTimeout(()=>burst(Math.random()*innerWidth,innerHeight*.7),i*35)}
+</script>
+</body>
+</html>
